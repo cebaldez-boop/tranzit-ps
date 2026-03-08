@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Search, FileText, CreditCard, ShoppingBag, Package, CheckCircle, ChevronDown, ChevronUp, Calculator, MapPin } from "lucide-react";
+import { Search, FileText, CreditCard, ShoppingBag, Package, CheckCircle, ChevronDown, ChevronUp, Calculator, MapPin, Star, Quote } from "lucide-react";
 import { fetchExchangeRate, calculateCosts } from "../lib/api";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80";
@@ -293,8 +293,42 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <p className="text-sm font-semibold tracking-widest uppercase mb-2" style={{ color: "#c9a96e" }}>DEPOIMENTOS</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">O que nossos clientes dizem</h2>
+            <p className="text-slate-500 mt-3">Centenas de brasileiros ja compraram com a TRANZIT.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { name: "Maria Oliveira", city: "Sao Paulo, SP", text: "Economizei R$ 800 no iPhone 15 Pro! O atendimento pelo WhatsApp foi super rapido e recebi em 14 dias.", product: "iPhone 15 Pro", stars: 5 },
+              { name: "Joao Santos", city: "Rio de Janeiro, RJ", text: "Recebi meu MacBook Air M3 em 12 dias, tudo perfeito e lacrado. Ja estou fazendo meu segundo pedido!", product: "MacBook Air M3", stars: 5 },
+              { name: "Ana Carolina", city: "Belo Horizonte, MG", text: "Encontrei produtos da Sephora que nao achava no Brasil por nenhum preco. A TRANZIT resolveu minha vida!", product: "Kit Sephora", stars: 5 },
+              { name: "Pedro Lima", city: "Curitiba, PR", text: "Whey Protein Gold Standard por metade do preco que pagava aqui. Frete consolidado economizou muito!", product: "Whey Protein 5lb", stars: 5 },
+              { name: "Fernanda Costa", city: "Salvador, BA", text: "Minha Dyson Airwrap chegou perfeita! Muito mais barato que importar por conta propria.", product: "Dyson Airwrap", stars: 5 },
+            ].map((t, i) => (
+              <div key={i} className={`bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-shadow ${i >= 3 ? "hidden md:block" : ""} ${i >= 4 ? "md:hidden lg:block" : ""}`}>
+                <div className="flex gap-1 mb-3">
+                  {Array.from({ length: t.stars }).map((_, j) => (
+                    <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <Quote className="w-6 h-6 text-gray-200 mb-2" />
+                <p className="text-slate-600 text-sm mb-4">{t.text}</p>
+                <div className="border-t pt-3">
+                  <p className="font-semibold text-slate-900 text-sm">{t.name}</p>
+                  <p className="text-xs text-slate-400">{t.city} &middot; Comprou: {t.product}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section id="faq" className="py-20">
+      <section id="faq" className="py-20 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-sm font-semibold tracking-widest uppercase mb-2" style={{ color: "#c9a96e" }}>DUVIDAS</p>
